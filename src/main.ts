@@ -34,13 +34,6 @@ class App {
   private qualityInput!: HTMLInputElement;
   private applyBtn!: HTMLButtonElement;
 
-  // Current options
-  private currentOptions: ResizeOptions = {
-    aspectRatio: 'original',
-    maintainAspectRatio: true,
-    quality: 0.92,
-  };
-
   constructor() {
     this.theme = loadTheme();
     this.init();
@@ -400,8 +393,6 @@ class App {
         if (width) options.width = width;
         if (height) options.height = height;
       }
-
-      this.currentOptions = options;
 
       showToast('Processing image...', 'success');
       const blob = await resizeImage(this.originalImage, options);
